@@ -47,10 +47,10 @@ ChatGPT was used as an assistance tool to help prepare project documentation and
 
 ## Candidate & Repository Details
 
-- **Candidate name:** [Enter your full name]
-- **College roll number:** [Enter your college roll number]
+- **Candidate name:** Ramya A L
+- **College roll number:** 2023103540
 - **Problem statement:** Problem Statement 4 – AI Voice Agent Safety & Invariant Verification
-- **Public GitHub repository URL:** [Paste your public GitHub repository URL]
-- **Frozen Git commit SHA:** [Paste the final commit SHA (7–40 characters)]
+- **Public GitHub repository URL:** (https://github.com/RamyaAL3362/RamyaAL-2023103540-CEG_ANNAUNIVERSITY.git)
+- **Frozen Git commit SHA:**d66979219278cdfcc2e9652e229258d4bb6460ee
 
 Before submitting, replace every bracketed placeholder above and confirm that the GitHub repository is public or accessible to the reviewer.
