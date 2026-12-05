@@ -53,4 +53,4 @@ ChatGPT was used as an assistance tool to help prepare project documentation and
 - **Public GitHub repository URL:** (https://github.com/RamyaAL3362/RamyaAL-2023103540-CEG_ANNAUNIVERSITY.git)
 - **Frozen Git commit SHA:**d66979219278cdfcc2e9652e229258d4bb6460ee
 
-Before submitting, replace every bracketed placeholder above and confirm that the GitHub repository is public or accessible to the reviewer.
+
