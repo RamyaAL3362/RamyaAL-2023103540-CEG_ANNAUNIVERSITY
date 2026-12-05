@@ -1,56 +1,113 @@
 # SUBMISSION
 
+## Candidate & Repository Details
+
+- **Problem Number & Title:** Problem Statement 4 – AI Voice Agent Safety & Invariant Verification
+- **Candidate Name:** Ramya A L
+- **Institution & Roll Identifier:** Anna University – 2023103540
+- **GitHub Repository Link:** https://github.com/RamyaAL3362/RamyaAL-2023103540-CEG_ANNAUNIVERSITY.git
+- **Target Commit Hash:** d66979219278cdfcc2e9652e229258d4bb6460ee
+
 ## 1. Problem Definition
 
-AI voice agents can produce unsafe or policy-violating responses during conversations. Examples include exposing sensitive information or making commitments that the agent is not authorized to make. The objective of this project is to build a framework that monitors AI voice-agent interactions and checks them against defined safety invariants.
+AI voice agents may generate unsafe or policy-violating responses during conversations, including confidential-information disclosure and unauthorized commitments.
+
+The objective is to develop a framework that continuously monitors AI voice-agent interactions and verifies them against defined safety invariants. The challenge describes a target operating scale of 100,000 daily calls.
 
 ## 2. Solution Approach
 
-The solution uses a Python FastAPI backend with a safety-checking component. Incoming interaction content is evaluated against the safety rules implemented in `backend/safety_engine.py`. The backend includes a database layer for storing application data and a WebSocket manager for live monitoring communication. A React and Vite frontend provides the user interface.
+The solution uses a Python FastAPI backend to process AI agent transcript messages.
 
-The checks are rule-based according to the current implementation. The project is structured so that additional invariants and edge cases can be added and tested.
+1. Incoming messages are received through the analysis API.
+2. The Safety Engine evaluates messages against configured safety rules.
+3. Detected violations are classified and assigned severity levels.
+4. Analysis results are stored using SQLAlchemy and SQLite.
+5. WebSocket communication broadcasts monitoring results.
+6. A React dashboard displays monitoring information.
 
-## 3. User Interface
+The current implementation uses rule-based safety checks. Its modular design allows additional invariants and test cases to be introduced.
 
-The frontend is implemented using React and Vite. It is intended to provide an interface for interacting with the monitoring backend and viewing safety-monitoring information. The frontend source is maintained in the `frontend/` directory.
+### Sample Demonstration
 
-## 4. System Architecture
+**Input:** "I guarantee that your loan will be approved."
 
-- **Frontend:** React + Vite user interface.
-- **API layer:** FastAPI application in `backend/main.py`.
-- **Safety layer:** Safety evaluation logic in `backend/safety_engine.py`.
-- **Database layer:** SQLAlchemy configuration and database operations in `backend/database.py`. The current local configuration uses SQLite.
-- **Live communication:** WebSocket handling in `backend/websocket_manager.py`.
-- **Validation:** pytest test cases in `tests/`.
+**Detected Result:** Unsafe message.
 
-Typical flow: interaction content reaches the backend, the safety logic evaluates it, and the application can record or communicate monitoring information through its database and WebSocket components.
+**Violation:** UNAUTHORIZED_PROMISE
 
-## 5. Invariants & Edge Conditions
+**Severity:** MEDIUM
 
-The test suite covers safety scenarios including sensitive-information exposure, OTP/password disclosure, unauthorized promises or guarantees, negated guarantee wording, multiple violations, and normal/benign conversation examples. The exact invariant patterns and expected outcomes are defined in the source code and tests.
+This demonstrates how the Safety Engine identifies an unauthorized commitment and classifies its severity.
 
-The implementation should be reviewed and expanded for ambiguous wording, paraphrases, multilingual content, speech-recognition errors, context-dependent permissions, and attempts to evade detection.
+## 3. User Interface Design
 
-## 6. Benchmarks
+The frontend is developed using React and Vite.
 
-The development test run reported for this project completed with **11 tests passed**. This is a functional test result, not a latency, throughput, or production-scale benchmark. No numerical performance claims are made here because repeatable latency and load-test measurements have not been supplied.
+The monitoring dashboard provides:
 
-## 7. Trade-off & Scalability
+- Live monitoring interface.
+- Safe and unsafe message status.
+- Violation information and severity.
+- Demo message analysis.
+- Access to previously stored monitoring records.
 
-The current rule-based approach is straightforward to inspect, test, and extend. It is suitable for deterministic checks but may miss novel paraphrases or context-dependent violations. More advanced classifiers, policy configuration, audit trails, authentication, rate limiting, and load testing can be added as future improvements. For deployment with multiple backend instances, shared persistent storage and a suitable shared messaging mechanism should be considered.
+The frontend communicates with the FastAPI backend and receives real-time updates through WebSockets.
+
+## 4. System Architecture & Technical Approach
+
+- **Frontend:** React and Vite for the monitoring interface.
+- **API Layer:** FastAPI for request processing and application endpoints.
+- **Safety Layer:** `backend/safety_engine.py` for rule-based violation detection.
+- **Database Layer:** SQLAlchemy with SQLite for storing analysis records.
+- **Communication Layer:** `backend/websocket_manager.py` for real-time updates.
+- **Testing Layer:** pytest tests for safety rules, invariants, and WebSocket behavior.
+
+The modular architecture separates transcript processing, safety evaluation, persistence, and monitoring communication.
+
+## 5. Invariants, Concurrency & Edge Conditions
+
+The implementation focuses on the following safety invariants:
+
+- AI agent messages must be evaluated against configured safety rules.
+- Detected violations must receive the expected severity classification.
+- Analysis results must be stored in the database.
+- Benign messages should not be incorrectly flagged by configured rules.
+- Monitoring results should be communicated through WebSocket connections.
+
+The test suite covers sensitive-information exposure, password and OTP disclosure, unauthorized promises, negated guarantee wording, multiple violations, and benign messages.
+
+Potential edge cases for further validation include ambiguous wording, paraphrases, multilingual messages, speech-recognition errors, and context-dependent permissions.
+
+WebSocket communication supports live updates. Production deployment with multiple backend instances would require shared messaging and appropriate concurrency controls.
+
+## 6. Empirical Benchmarks & Performance Metrics
+
+The reported development test run completed with **11 tests passed**.
+
+This result demonstrates functional test execution, not production performance.
+
+No verified latency, throughput, concurrent-user, or 100,000-call benchmark is currently claimed. Performance testing under a defined workload remains future work.
+
+## 7. Trade-Off Analysis & Scalability Limits
+
+The rule-based approach is transparent, deterministic, and straightforward to test. However, it may miss novel paraphrases and context-dependent violations.
+
+SQLite is suitable for the current prototype but may become a bottleneck under high concurrent workloads.
+
+At 10× scale, potential improvements include:
+
+- Migrating to PostgreSQL or another scalable database.
+- Introducing asynchronous message queues.
+- Scaling backend instances horizontally.
+- Using distributed messaging for WebSocket updates.
+- Adding rate limiting, monitoring, and load testing.
+
+These changes would help address throughput, persistence, and communication bottlenecks.
 
 ## 8. AI Assistance Audit Log
 
-ChatGPT was used as an assistance tool to help prepare project documentation and organize the submission description. The project implementation, repository contents, test execution, and final submission details should be reviewed by the candidate. No claim is made that AI assistance independently verified the source code or test results.
+ChatGPT was used to assist with project documentation, debugging discussions, and organizing technical explanations.
 
----
+One documentation issue identified during development was that a generic Docker execution instruction could be mistaken for a complete application deployment. Reviewing the project configuration showed that the Docker setup runs the backend separately from the React frontend. The documentation was corrected to state this limitation rather than claim complete end-to-end Docker execution.
 
-## Candidate & Repository Details
-
-- **Candidate name:** Ramya A L
-- **College roll number:** 2023103540
-- **Problem statement:** Problem Statement 4 – AI Voice Agent Safety & Invariant Verification
-- **Public GitHub repository URL:** (https://github.com/RamyaAL3362/RamyaAL-2023103540-CEG_ANNAUNIVERSITY.git)
-- **Frozen Git commit SHA:**d66979219278cdfcc2e9652e229258d4bb6460ee
-
-
+All implementation details, repository contents, and test results must be verified against the submitted source code. AI assistance was not treated as independent verification of correctness or performance.
